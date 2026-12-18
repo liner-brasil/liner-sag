@@ -9,6 +9,10 @@ for app in ['financeiro', 'compras']:
     assert s.count('<head>') == 1
     out = raiz/'app'/app; out.mkdir(parents=True, exist_ok=True)
     s = s.replace('<head>', inj, 1)
+    # "← ADM · seleção" volta para a página inicial do site, na mesma aba
+    adm = 'href="https://claude.ai/artifact/4Vm7pzD62UPxVcPCkgBqsZ" target="_blank" rel="noopener"'
+    assert adm in s
+    s = s.replace(adm, 'href="../"')
     # Os scripts das telas só rodam depois do login (ver supa-db.js)
     n = s.count('<script>'); s = s.replace('<script>', '<script type="text/liner-adiado">')
     assert n >= 1

@@ -3,20 +3,74 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Liner — Sistema Administrativo</title>
+<title>ADM – LINER BRASIL</title>
 <style>
-body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#f3f5f8;font:16px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1b2430}
-main{background:#fff;padding:32px 36px;border-radius:12px;box-shadow:0 6px 30px rgba(0,0,0,.12);width:340px;max-width:90vw}
-h1{font-size:20px;margin:0 0 20px}
-a{display:block;padding:14px 16px;margin:10px 0;border:1px solid #c9d1db;border-radius:8px;color:#1f5fae;text-decoration:none;font-weight:600}
-a:hover{background:#eef4fb}
+:root{--ink:#1B2430;--mut:#5B6573;--rule:#DDE1E7;--bg:#F4F5F7;--teal:#0E5E63;--tealbg:#E6F2F2;--blue:#0B5CAD;--bluebg:#EAF2FB}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+header{background:#fff;border-bottom:1px solid var(--rule);padding:14px 24px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{width:36px;height:36px;border-radius:8px;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
+header b{font-size:16px}header span{color:var(--mut);font-size:13px}
+main{max-width:1240px;margin:0 auto;padding:32px 24px 48px}
+h1{font-size:26px;margin:0 0 6px}
+p.lead{margin:0 0 26px;color:var(--mut);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}@media(max-width:1100px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:620px){.grid{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--rule);border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:14px;border-top:5px solid var(--c)}
+.card.compras{--c:var(--blue);--cbg:var(--bluebg)}
+.card.fin{--c:var(--teal);--cbg:var(--tealbg)}
+.card.fis{--c:#7A4B0E;--cbg:#FBF1E3}
+.card.cont{--c:#5B2C91;--cbg:#F1EAFB}
+.soon{display:inline-block;font-size:12px;font-weight:700;background:#F1EAFB;color:#5B2C91;border-radius:999px;padding:3px 10px}
+.card.dev a.go{background:#B9AECB;pointer-events:none}
+.ttl{display:flex;align-items:center;gap:12px}
+.ico{width:46px;height:46px;border-radius:10px;background:var(--cbg);display:flex;align-items:center;justify-content:center;flex:none}
+.ttl h2{margin:0;font-size:20px}.ttl small{color:var(--mut);font-size:13px}
+ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+li{font-size:12.5px;background:var(--cbg);color:var(--ink);padding:4px 9px;border-radius:999px}
+.desc{margin:0;font-size:14px;color:var(--mut);line-height:1.5}
+a.go{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:8px;height:46px;border-radius:8px;background:var(--c);color:#fff;font-weight:700;font-size:15px;text-decoration:none}
+a.go:hover{filter:brightness(1.1)}a.go:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.info{margin-top:24px;background:#fff;border:1px solid var(--rule);border-radius:12px;padding:16px 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px 24px;font-size:13.5px;color:var(--mut);line-height:1.5}
+.info b{color:var(--ink);display:block;margin-bottom:2px}
+footer{text-align:center;color:var(--mut);font-size:12px;padding-bottom:24px}
 </style>
 </head>
 <body>
+<header><div class="logo">LB</div><div><b>LINER BRASIL</b><br><span>ADM · Administrativo</span></div></header>
 <main>
-<h1>Liner — Sistema Administrativo</h1>
-<a href="financeiro/">Financeiro</a>
-<a href="compras/">Compras</a>
+<h1>Selecione o sistema</h1>
+<p class="lead">Escolha onde quer trabalhar. Para voltar a esta tela, use “← ADM · seleção” no alto de cada sistema.</p>
+<div class="grid">
+  <section class="card compras">
+    <div class="ttl"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0B5CAD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18l-2 12H5L3 7z"/><path d="M8 7V5a4 4 0 0 1 8 0v2"/></svg></div><div><h2>Compras</h2><small>Requisição, cotação e pedido de compra</small></div></div>
+    <p class="desc">Do pedido do setor até o pedido de compra aprovado e enviado ao fornecedor.</p>
+    <ul><li>Requisição</li><li>Lista para Cotação</li><li>Cotações</li><li>Aprovação</li><li>Lista Pedidos</li><li>Devolvidos</li><li>Relatórios</li><li>Cadastro</li></ul>
+    <a class="go" href="compras/">Entrar em Compras →</a>
+  </section>
+  <section class="card fin">
+    <div class="ttl"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0E5E63" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20M6 15h4"/></svg></div><div><h2>Financeiro</h2><small>Pagar, receber, apontar e conciliar</small></div></div>
+    <p class="desc">Contas a pagar e a receber, apontamentos diários, conciliação bancária e fechamento do mês.</p>
+    <ul><li>Inserir DOC</li><li>Triagem</li><li>Contas a Pagar</li><li>Contas a Receber</li><li>Fluxo de Caixa</li><li>Relatórios</li><li>Confirmação</li><li>Cadastro</li></ul>
+    <a class="go" href="financeiro/?m=fin">Entrar no Financeiro →</a>
+  </section>
+  <section class="card fis">
+    <div class="ttl"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7A4B0E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h8"/></svg></div><div><h2>Fiscal</h2><small>Apuração de impostos</small></div></div>
+    <p class="desc">Créditos, débitos e apuração de cada imposto pelas notas fiscais (XML) e pelos extratos. Usa as notas lançadas no Inserir DOC.</p>
+    <ul><li>ICMS</li><li>ICMS monofásico</li><li>IPI</li><li>PIS</li><li>COFINS</li><li>FGTS</li><li>INSS</li><li>Redirecionar</li></ul>
+    <a class="go" href="financeiro/#modfiscal">Entrar no Fiscal →</a>
+  </section>
+  <section class="card cont dev">
+    <div class="ttl"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5B2C91" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M4 9h16M9 9v11M14 13h3M14 16h3"/></svg></div><div><h2>Contábil</h2><small>Escrituração e demonstrações</small></div></div>
+    <p class="desc"><span class="soon">em desenvolvimento</span> Próximo módulo: escrituração contábil a partir das notas, dos pagamentos e dos extratos já registrados.</p>
+    <ul><li>Lançamentos</li><li>Razão</li><li>Balancete</li><li>DRE</li><li>Balanço</li><li>Fechamento do mês</li></ul>
+    <a class="go" aria-disabled="true" tabindex="-1">Em desenvolvimento</a>
+  </section>
+</div>
+<div class="info">
+  <div><b>Cadastro único</b>Compras, Financeiro, Fiscal e Contábil usam o mesmo plano de contas, fornecedores, clientes e produtos.</div>
+  <div><b>Acesso</b>Cada sistema pede o seu e-mail e senha. O administrador entra direto; os demais usuários entram também com o usuário do módulo (Compras: ep, Financeiro: rn, Fiscal: fs). As ações de quem não é administrador vão para a tela Confirmação e só valem depois de aprovadas.</div>
+</div>
 </main>
+<footer>LINER BRASIL · ADM</footer>
 </body>
 </html>

@@ -9,6 +9,10 @@
 
   var me = document.currentScript;
   var APP = (me && me.getAttribute('data-app')) || 'financeiro';
+  // A página inicial abre o Financeiro com ?m=fin e o Fiscal com #modfiscal
+  if (APP === 'financeiro' && /[?&]m=fin\b/.test(location.search)) {
+    try { sessionStorage.removeItem('liner_mod'); } catch (e) {}
+  }
   // Coleções com o mesmo nome nos dois apps, mas conteúdos diferentes
   var RENOMEAR = APP === 'compras' ? { pend: 'compras_pend' } : {};
   // Arquivos de base que as telas buscam com fetch()
