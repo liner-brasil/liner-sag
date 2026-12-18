@@ -768,7 +768,7 @@ const OPS=[['inserir','Inserir DOC'],['triagem','Triagem de Documentos'],['mensa
 const cur=()=>{const h=location.hash.slice(1);if(ISFIS)return['confirmacao','fzconf','fzobrig','fzrel'].includes(h)?h:'fiscal';if(h==='fiscal')return'mensais';return OPS.some(v=>v[0]===h)||VIEWS.some(v=>v[0]===h)||h==='fluxoxml'||h==='programacao'?h:'mensais'};
 const OPSV=()=>ISFIS?[['fiscal','Apuração'],['fzconf','Conferência CFOP/CST/NCM'],['fzobrig','Obrigações fiscais'],['fzrel','Relatórios fiscais'],['confirmacao','Confirmação']]:OPS.filter(o=>o[0]!=='fiscal');
 function navHtml(L){
-  let g='',h='<a class="adm" href="https://claude.ai/artifact/4Vm7pzD62UPxVcPCkgBqsZ" target="_blank" rel="noopener">← ADM · seleção</a><div class="co">LINER BRASIL</div><div class="sub">'+(ISFIS?'Fiscal':'Financeiro')+'</div>'+(USR?`<div class="usrb"><span>👤 ${esc(USR.nome)}</span><button type="button" class="g s" id="logoutBtn">sair</button></div>`:'')+(ISFIS?'':perNav())+'<div class="grp">'+(ISFIS?'módulo fiscal':'operação')+'</div>';
+  let g='',h='<a class="adm" href="../">← ADM · seleção</a><div class="co">LINER BRASIL</div><div class="sub">'+(ISFIS?'Fiscal':'Financeiro')+'</div>'+(USR?`<div class="usrb"><span>👤 ${esc(USR.nome)}</span><button type="button" class="g s" id="logoutBtn">sair</button></div>`:'')+(ISFIS?'':perNav())+'<div class="grp">'+(ISFIS?'módulo fiscal':'operação')+'</div>';
   const b=bloqueios(L),c=cur();
   for(const [k,t] of OPSV()){const nt=k==='triagem'?new Set(TRI.filter(a=>a.triSt==='pend').map(a=>a.fk)).size:k==='confirmacao'?pendN():0;h+=`<a href="#${k}" class="${c===k?'on':''}"><span>${esc(t)}</span>${nt?`<span class="b">${nt}</span>`:''}</a>`}
   if(ISFIS)return h;
