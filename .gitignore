@@ -1,0 +1,9 @@
+# Dados da empresa ficam no banco (Supabase), não no código
+*.json
+!package.json
+*.jsonl
+*.xlsx
+*.XLS
+*.zip
+.env*
+node_modules/
