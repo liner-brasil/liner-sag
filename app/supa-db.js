@@ -100,6 +100,12 @@
     aviso.id = 'lsag-login'; aviso.innerHTML = '<p>Carregando dados…</p>';
     document.body.appendChild(aviso);
     try {
+      var eq = await sb.rpc('e_da_equipe');
+      if (eq.error) throw new Error(eq.error.message);
+      if (!eq.data) {
+        aviso.innerHTML = '<p>Seu e-mail ainda não foi liberado para o sistema. Fale com o administrador.</p>';
+        return;
+      }
       await Promise.all(Object.keys(BASES).map(async function (arq) {
         var r = await sb.from('base').select('dados').eq('nome', BASES[arq]).single();
         if (r.error) throw new Error(r.error.message);
