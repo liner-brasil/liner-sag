@@ -42,6 +42,7 @@
       '#lsag-login button{margin-top:18px;width:100%;padding:10px;border:0;border-radius:7px;background:#1f5fae;color:#fff;font:inherit;font-weight:600;cursor:pointer}' +
       '#lsag-login button[disabled]{opacity:.6}#lsag-login .err{color:#b3261e;font-size:13px;margin-top:10px;min-height:1em}' +
       '#lsag-login a{color:#1f5fae;font-size:13px;display:inline-block;margin-top:12px;cursor:pointer}' +
+      '#lsag-senha{position:fixed;right:62px;bottom:10px;z-index:2147483646;font:12px system-ui,sans-serif;background:#fff;border:1px solid #c9d1db;border-radius:6px;padding:4px 8px;cursor:pointer;color:#3a4552;opacity:.75}' +
       '#lsag-sair{position:fixed;right:10px;bottom:10px;z-index:2147483646;font:12px system-ui,sans-serif;background:#fff;border:1px solid #c9d1db;border-radius:6px;padding:4px 8px;cursor:pointer;color:#3a4552;opacity:.75}';
     document.head.appendChild(s);
   }
@@ -75,14 +76,15 @@
     });
   }
 
-  function telaNovaSenha() {
+  function telaNovaSenha(trocar) {
     var box = document.createElement('div');
     box.id = 'lsag-login';
     box.innerHTML =
-      '<form><h1>Criar senha</h1><p>Escolha sua senha (mínimo 8 caracteres).</p>' +
+      '<form><h1>' + (trocar ? 'Trocar senha' : 'Criar senha') + '</h1><p>Escolha sua nova senha (mínimo 8 caracteres).</p>' +
       '<label>Nova senha<input name="s1" type="password" minlength="8" required autocomplete="new-password"></label>' +
       '<label>Repita a senha<input name="s2" type="password" minlength="8" required autocomplete="new-password"></label>' +
-      '<button type="submit">Salvar senha</button><div class="err"></div></form>';
+      '<button type="submit">Salvar senha</button><div class="err"></div>' +
+      (trocar ? '<a data-cancelar>Cancelar</a>' : '') + '</form>';
     document.body.appendChild(box);
     var f = box.querySelector('form'), err = box.querySelector('.err');
     f.addEventListener('submit', async function (ev) {
@@ -90,8 +92,12 @@
       if (f.s1.value !== f.s2.value) { err.textContent = 'As senhas não são iguais.'; return; }
       var r = await sb.auth.updateUser({ password: f.s1.value });
       if (r.error) { err.textContent = 'Não foi possível salvar: ' + r.error.message; return; }
-      box.remove(); history.replaceState(null, '', location.pathname + location.search); entrou();
+      box.remove();
+      if (trocar) { alert('Senha trocada.'); return; }
+      history.replaceState(null, '', location.pathname + location.search); entrou();
     });
+    var c = box.querySelector('[data-cancelar]');
+    if (c) c.addEventListener('click', function () { box.remove(); });
   }
 
   // Depois do login: baixa os dados de base e só então roda as telas
@@ -102,6 +108,10 @@
     b.id = 'lsag-sair'; b.textContent = 'Sair';
     b.onclick = async function () { await sb.auth.signOut(); location.reload(); };
     document.body.appendChild(b);
+    var ts = document.createElement('button');
+    ts.id = 'lsag-senha'; ts.textContent = 'Trocar senha';
+    ts.onclick = function () { telaNovaSenha(true); };
+    document.body.appendChild(ts);
     var aviso = document.createElement('div');
     aviso.id = 'lsag-login'; aviso.innerHTML = '<p>Carregando dados…</p>';
     document.body.appendChild(aviso);
