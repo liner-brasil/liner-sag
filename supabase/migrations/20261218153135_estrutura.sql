@@ -1,4 +1,4 @@
--- Liner SAG — estrutura inicial do banco (rascunho, ainda não aplicado)
+-- Liner SAG — estrutura inicial do banco (aplicada em 18/12/2026 no projeto liner-sag, São Paulo)
 -- Estratégia: as telas atuais gravam "documentos" por coleção (collection/doc).
 -- Para manter as telas iguais, cada coleção vira uma linha numa tabela única,
 -- com o conteúdo em JSON. Depois, o cadastro único vira tabela própria.
@@ -24,7 +24,8 @@ create table if not exists public.registros_historico (
   quando     timestamptz not null default now(),
   quem       uuid default auth.uid()
 );
-create or replace function public.fn_historico() returns trigger language plpgsql as $$
+create or replace function public.fn_historico() returns trigger
+language plpgsql security definer set search_path = '' as $$
 begin
   insert into public.registros_historico(colecao,id,dados_antes,dados_depois,operacao)
   values (coalesce(new.colecao,old.colecao), coalesce(new.id,old.id),
@@ -32,9 +33,18 @@ begin
           case when tg_op<>'DELETE' then new.dados end, tg_op);
   return coalesce(new,old);
 end $$;
+revoke execute on function public.fn_historico() from public, anon, authenticated;
 drop trigger if exists trg_historico on public.registros;
 create trigger trg_historico after insert or update or delete on public.registros
   for each row execute function public.fn_historico();
+
+-- Carimbo de quem e quando alterou
+create or replace function public.fn_carimbo() returns trigger
+language plpgsql set search_path = '' as $$
+begin new.atualizado := now(); new.atualizado_por := auth.uid(); return new; end $$;
+drop trigger if exists trg_carimbo on public.registros;
+create trigger trg_carimbo before update on public.registros
+  for each row execute function public.fn_carimbo();
 
 -- Cadastro único de contas e fornecedores (Financeiro + Compras)
 create table if not exists public.contas (
@@ -52,6 +62,7 @@ create table if not exists public.contas_remap (  -- códigos antigos -> código
   codigo_novo   text not null references public.contas(codigo),
   aprovado_por_alberto boolean not null default false
 );
+create index if not exists contas_remap_novo_idx on public.contas_remap (codigo_novo);
 
 -- Dados de base (data.json / fiscal.json / cadastro.json) guardados inteiros
 create table if not exists public.base (
