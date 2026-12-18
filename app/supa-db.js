@@ -16,6 +16,8 @@
     ? { 'cadastro.json': 'compras_cadastro' }
     : { 'data.json': 'financeiro_data', 'fiscal.json': 'financeiro_fiscal' };
 
+  // Guardar antes de o supabase-js limpar o endereço (link de convite/nova senha)
+  var HASH0 = location.hash;
   var sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
     auth: { persistSession: true, autoRefreshToken: true }
   });
@@ -126,7 +128,7 @@
 
   async function iniciarLogin() {
     css();
-    var convite = /type=(invite|recovery)/.test(location.hash);
+    var convite = /type=(invite|recovery)/.test(HASH0);
     var r = await sb.auth.getSession();
     if (convite) {
       // o supabase-js já trocou o link pelo login; falta criar a senha
