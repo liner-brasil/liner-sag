@@ -108,6 +108,17 @@
         aviso.innerHTML = '<p>Seu e-mail ainda não foi liberado para o sistema. Fale com o administrador.</p>';
         return;
       }
+      // Administrador (tabela equipe) entra direto, sem a segunda tela de usuário/senha
+      var sess = (await sb.auth.getSession()).data.session;
+      var email = sess && sess.user && sess.user.email ? sess.user.email.toLowerCase() : '';
+      var eu = await sb.from('equipe').select('admin').eq('email', email).maybeSingle();
+      if (eu.data && eu.data.admin) {
+        try {
+          if (!sessionStorage.getItem('liner_usr')) sessionStorage.setItem('liner_usr', JSON.stringify({ u: 'adm' }));
+          if (!sessionStorage.getItem('liner_usr_fis')) sessionStorage.setItem('liner_usr_fis', JSON.stringify({ u: 'adm' }));
+          if (!sessionStorage.getItem('liner_cmp_usr')) sessionStorage.setItem('liner_cmp_usr', 'adm');
+        } catch (e) {}
+      }
       await Promise.all(Object.keys(BASES).map(async function (arq) {
         var r = await sb.from('base').select('dados').eq('nome', BASES[arq]).single();
         if (r.error) throw new Error(r.error.message);
