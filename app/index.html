@@ -72,5 +72,13 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding-bottom:24px}
 </div>
 </main>
 <footer>LINER BRASIL · ADM</footer>
+<script>
+if (location.hostname !== 'liner-sag.pages.dev') {
+  var t = document.createElement('div');
+  t.textContent = 'SISTEMA DE TESTE · dados de cópia, nada aqui afeta o sistema oficial';
+  t.style.cssText = 'position:fixed;left:50%;top:0;transform:translateX(-50%);z-index:9999;background:#e8590c;color:#fff;font:600 12px system-ui,sans-serif;padding:3px 12px;border-radius:0 0 8px 8px';
+  document.body.appendChild(t);
+}
+</script>
 </body>
 </html>
