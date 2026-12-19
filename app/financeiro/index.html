@@ -363,6 +363,43 @@ details summary{cursor:pointer;font-weight:600;padding:6px 0}
 .rsm .rh{background:#548235;color:#fff;font-weight:700;font-size:13px;padding:4px 8px;margin-bottom:3px}.rsm.on{box-shadow:0 0 0 3px #A9D08E}.rsm.on .rh{background:#375623}
 .rsm .rl{display:flex;justify-content:space-between;gap:8px;padding:0 8px;font-size:12.5px}.rsm .rl span{color:var(--mut)}.rsm .rl b{font-variant-numeric:tabular-nums}
 .cpst .cpwrap:nth-child(5){grid-column:1/-1}.cpcard.cpext .cph{background:#8A6100}
+/* Contas a Pagar e a Receber: ocupar a largura da tela de forma equilibrada */
+body[data-v="mensais"] main,body[data-v="receber"] main{max-width:1600px}
+.cpbar{grid-template-columns:minmax(0,1fr)}
+.cpbar>.cpst{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px 14px}
+.cpbar>.cpst .cpwrap:nth-child(5){grid-column:auto}
+.tabgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.rcbar{grid-template-columns:repeat(auto-fit,minmax(min(100%,560px),1fr));gap:10px 18px}
+.rcbar .cpper,.rcbar .rcmodo{max-width:none}
+.rcbar .rcgrid{grid-column:1/-1}
+@media(max-width:1000px){.cpbar>.cpst,.tabgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.cpbar>.cpst .cpwrap:nth-child(5){grid-column:1/-1}}
+/* Contas a Pagar: período no alto; faixas bege com espaços iguais; quadros um pouco abaixo */
+body:is([data-v="mensais"],[data-v="receber"]){--cpW:900px}
+body:is([data-v="mensais"],[data-v="receber"]) .cpper1{max-width:var(--cpW);margin:0 0 12px}
+body:is([data-v="mensais"],[data-v="receber"]) .buscabar{max-width:var(--cpW)}
+body:is([data-v="mensais"],[data-v="receber"]) .buscabar{margin:0 0 12px!important}
+body:is([data-v="mensais"],[data-v="receber"]) .buscabar .cpconf{margin-left:auto}
+body:is([data-v="mensais"],[data-v="receber"]) .nav3{margin:0 0 12px!important;max-width:var(--cpW);justify-content:space-between}
+body:is([data-v="mensais"],[data-v="receber"]) .pdwarn{margin:0;max-width:var(--cpW)}
+body:is([data-v="mensais"],[data-v="receber"]) .cpstick{margin-top:14px;padding-top:12px}
+.rcper{gap:6px;flex-wrap:nowrap;white-space:nowrap}.rcper label{gap:3px}.rcper button{padding:0 8px!important}.rcper .rcmodo1{border:0;background:transparent;padding:0;min-height:0;margin:0;gap:4px 6px}.rcper .rcmodo1 b{white-space:nowrap}
+body[data-v="receber"] .rcbar .rcgrid{margin-top:2px}
+.cpcard .cpsub{display:block;font-size:11.5px;font-weight:400;color:var(--mut)}
+/* Cores claras e discretas: Contas a Pagar em terracota, Contas a Receber em azul */
+body[data-v="mensais"]{--cpH:#F7E4DC;--cpHt:#7A3B22;--cpHon:#EDC9BA;--cpRing:#E2AE99;--cpB:#D9B3A4;--cpBtn:#FCF1EC;--cpBtnH:#F5DED4}
+body[data-v="receber"]{--cpH:#DFEBF7;--cpHt:#1F4A73;--cpHon:#C2D8EF;--cpRing:#93B6DD;--cpB:#A9C3DE;--cpBtn:#F0F6FC;--cpBtnH:#DCE9F6}
+body[data-v="mensais"] .cpcard,body[data-v="receber"] .cpcard{border-color:var(--cpB)!important}
+body[data-v="mensais"] .cpcard .cph,body[data-v="receber"] .cpcard .cph{background:var(--cpH);color:var(--cpHt);font-weight:600}
+body[data-v="mensais"] .cpcard.on .cph,body[data-v="receber"] .cpcard.on .cph{background:var(--cpHon);font-weight:700}
+body[data-v="mensais"] .cpcard.on,body[data-v="receber"] .cpcard.on{box-shadow:0 0 0 3px var(--cpRing)}
+body[data-v="mensais"] .cpcard.cpext .cph{background:#F6EDD3;color:#6B4E00}
+body[data-v="mensais"] .cpcard.cpext.on .cph{background:#EBDDB0}
+body[data-v="mensais"] .tabgrid .tcol{border-color:var(--cpB)!important}
+body[data-v="mensais"] .tabgrid .tcol.on{box-shadow:0 0 0 3px var(--cpRing)!important}
+body[data-v="mensais"] .tabgrid .avplanbtn,body[data-v="mensais"] .tabgrid .mnovo{background:var(--cpBtn)!important;border:1px solid var(--cpB)!important;color:var(--cpHt)!important;font-weight:600}
+body[data-v="mensais"] .tabgrid .avplanbtn:hover,body[data-v="mensais"] .tabgrid .mnovo:hover{background:var(--cpBtnH)!important}
+body[data-v="mensais"] .tabgrid .tgb.on{background:var(--cpH)!important}
+body[data-v="receber"] .rcbh{border-color:var(--cpB);color:var(--cpHt);background:var(--cpBtn)}
 .confbk tr.cfrl td{background:#E3F1E8!important}.confbk tr.cfrs td{background:#B9E3C6!important;font-weight:600}.confbk tr.cfrs td:first-child{box-shadow:inset 4px 0 0 #1E7B4F}.confbk tr.cfra td{background:#FFE58A!important;font-weight:700}.confbk tr.cfra td:first-child{box-shadow:inset 4px 0 0 #B07A00}
 .lxexth label{flex-direction:row!important}.lxexth input[type=date]{height:28px;min-height:28px;padding:1px 4px;width:auto}.cfk{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:4px;vertical-align:-1px}.cfk.cfl{background:#E3F1E8;border:1px solid #9CC9A9}.cfk.cfs{background:#B9E3C6;border:1px solid #1E7B4F}.cfk.cfa{background:#FFE58A;border:1px solid #B07A00}
 #fz .box{background:#fff;border:1px solid #DDE1E7;border-radius:10px;padding:14px 16px;margin-bottom:14px}
@@ -785,7 +822,7 @@ function monthCtl(){
   const opts=[...ms].sort().map(m=>`<option value="${m}" ${m===ui.mes?'selected':''}>${esc(mesNome(m))}</option>`).join('');
   return`<div class="ctl"><span style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">${perBadge()}</span><label>Mês de trabalho<select id="selMes">${opts}</select></label><label>Data-base dos vencidos<input type="date" id="inBase" value="${esc(ui.database)}"></label></div>`;
 }
-function top(t,p,extra=''){const pn=USR?pendN():0;return`${USR?`<div class="usrtop"><span>👤 <b>${esc(USR.nome)}</b>${isAdm()?' · ações gravam na hora':' · ações vão para Confirmação'}</span><button type="button" class="s" id="logoutBtn2">Trocar usuário / sair</button></div>`:''}<div class="top"><div><h1>${esc(t)}</h1><p>${p}</p></div>${extra||monthCtl()}</div>${NAV3[t]?nav3Bar(NAV3[t]):''}${BSC[t]?buscaBar(BSC[t]):''}${pn&&cur()!=='confirmacao'?`<div class="pdwarn">⏳ <span><b>${pn} ação(ões)</b> aguardando aprovação na tela <a href="#confirmacao">Confirmação</a>. Até serem aprovadas, os títulos continuam como estavam.</span></div>`:''}${dbOK?'':'<div class="banner">Modo de demonstração: as alterações valem só nesta janela e não ficam gravadas.</div>'}`}
+function top(t,p,extra='',o=null){const pn=USR?pendN():0;return`${USR?`<div class="usrtop"><span>👤 <b>${esc(USR.nome)}</b>${isAdm()?' · ações gravam na hora':' · ações vão para Confirmação'}</span><button type="button" class="s" id="logoutBtn2">Trocar usuário / sair</button></div>`:''}<div class="top"><div><h1>${esc(t)}</h1><p>${p}</p></div>${extra||monthCtl()}</div>${o&&o.per?o.per+(BSC[t]?buscaBar(BSC[t],o.bx||''):'')+(NAV3[t]?nav3Bar(NAV3[t]):''):(NAV3[t]?nav3Bar(NAV3[t]):'')+(BSC[t]?buscaBar(BSC[t]):'')}${pn&&cur()!=='confirmacao'?`<div class="pdwarn">⏳ <span><b>${pn} ação(ões)</b> aguardando aprovação na tela <a href="#confirmacao">Confirmação</a>. Até serem aprovadas, os títulos continuam como estavam.</span></div>`:''}${dbOK?'':'<div class="banner">Modo de demonstração: as alterações valem só nesta janela e não ficam gravadas.</div>'}`}
 const go=(v,f)=>{view[v]={...(view[v]||{}),...f,pg:0};location.hash=v;render()};
 
 // ---------- telas ----------
@@ -1267,14 +1304,14 @@ function rcSets(){const v=PV(),ref=hoje(),de=v.de||ui.pDe,ate=v.ate||ui.pAte,inP
   return{nac:{todos:N,venc:N.filter(a=>!pg(a)&&a.venc<ref),pagos:N.filter(pg),avencer:N.filter(a=>!pg(a)&&a.venc>=ref)},
     int:{todos:IP,venc:I.filter(a=>{const e=emisOf(a);return e&&e>=de&&e<=ate}),nb:I.filter(a=>!pg(a)&&a.cambDisp&&cambDt(a)<=ate),bx:I.filter(a=>pg(a)&&a.dtBaixa>=de&&a.dtBaixa<=ate)},de,ate,nbLab:'pagos pelo cliente até '+dbr(ate)+' e ainda não baixados no câmbio'}}
 const RC_T={'nac|todos':'Clientes Nacionais · Todos','nac|venc':'Clientes Nacionais · Vencidos','nac|pagos':'Clientes Nacionais · Pagos','nac|avencer':'Clientes Nacionais · A vencer','int|todos':'Clientes Internacionais · Todos','int|venc':'Clientes Internacionais · Faturados (notas emitidas no período)','int|nb':'Clientes Internacionais · Disponíveis','int|bx':'Clientes Internacionais · Baixados'};
+function rcPer(){const S=rcSets(),n=S.nac,i=S.int;return`<div class="cpper cpper1 rcper"><label>De<input type="date" data-g="de" value="${esc(S.de)}"></label><label>Até<input type="date" data-g="ate" value="${esc(S.ate)}"></label><button type="button" class="g s" id="rcPad">Período padrão</button>${(()=>{const v=PV(),M=v.rmodo||'per';return`<div class="rcmodo rcmodo1"><span class="segm" role="group" aria-label="consulta">${[['dia','Por dia'],['mes','Por mês'],['per','Por período']].map(([k,t])=>`<button type="button" class="${M===k?'on':''}" data-rcm="${k}">${t}</button>`).join('')}</span>
+     ${M==='dia'?`<button type="button" class="g s" data-rcnav="-1" aria-label="dia anterior">‹</button><b>${dbr(S.de)}${S.de===hoje()?' (hoje)':''}</b><button type="button" class="g s" data-rcnav="1" aria-label="próximo dia">›</button>${S.de!==hoje()?'<button type="button" class="g s" data-rcm="dia" data-rchoje="1">hoje</button>':''}`
+     :M==='mes'?`<button type="button" class="g s" data-rcnav="-1" aria-label="mês anterior">‹</button><b>${mesNome(S.de.slice(0,7))}</b><button type="button" class="g s" data-rcnav="1" aria-label="próximo mês">›</button>`
+     :``}</div>`})()}<span class="cpn">${n.todos.length+i.todos.length}</span></div>`}
 function rcHead(){const S=rcSets(),sm=L=>L.reduce((t,a)=>t+(+a.valor||0),0),smP=L=>{const seen=new Set();return L.reduce((t,a)=>{if(a.viaLanc){if(seen.has(a.viaLanc))return t;seen.add(a.viaLanc);const P=pgInfo(a);return t+(P?+P.valor||0:0)}return t+(+a.valor||0)},0)};
   const card=(g,k,t,L,val,red,ex)=>`<button type="button" class="cpcard ${red&&L.length?'cpred':''}" data-rcl="${g}|${k}"><span class="cph">${t} ${L.length}</span><span class="cpb">${k==='todos'?'R$ ':''}${brl(val)}</span>${ex?`<span class="small muted" style="display:block">${ex}</span>`:''}</button>`,smR=L=>L.filter(a=>!a.moeda).reduce((t,a)=>t+(+a.valor||0),0),exME=L=>{const M=L.filter(a=>a.moeda);return M.length?'+ M.E. '+brl(M.reduce((t,a)=>t+(+a.valor||0),0))+' ('+M.length+' sem valor em R$)':''};
   const n=S.nac,i=S.int;
-  return`<div class="cpbar rcbar"><div class="cpper"><label>De<input type="date" data-g="de" value="${esc(S.de)}"></label><label>Até<input type="date" data-g="ate" value="${esc(S.ate)}"></label><button type="button" class="g s" id="rcPad">Período padrão</button><button type="button" class="s" data-conf="receber" title="conferir quem pagou e quando">🔎 Conferência</button><span class="cpn">${n.todos.length+i.todos.length}</span></div>
-   ${(()=>{const v=PV(),M=v.rmodo||'per';return`<div class="rcmodo"><span class="segm" role="group" aria-label="consulta">${[['dia','Por dia'],['mes','Por mês'],['per','Por período']].map(([k,t])=>`<button type="button" class="${M===k?'on':''}" data-rcm="${k}">${t}</button>`).join('')}</span>
-     ${M==='dia'?`<button type="button" class="g s" data-rcnav="-1" aria-label="dia anterior">‹</button><b>${dbr(S.de)}${S.de===hoje()?' (hoje)':''}</b><button type="button" class="g s" data-rcnav="1" aria-label="próximo dia">›</button>${S.de!==hoje()?'<button type="button" class="g s" data-rcm="dia" data-rchoje="1">hoje</button>':''}`
-     :M==='mes'?`<button type="button" class="g s" data-rcnav="-1" aria-label="mês anterior">‹</button><b>${mesNome(S.de.slice(0,7))}</b><button type="button" class="g s" data-rcnav="1" aria-label="próximo mês">›</button>`
-     :`<span class="small muted">use De / Até acima</span>`}</div>`})()}
+  return`<div class="cpbar rcbar">
    <div class="rcgrid"><div><div class="rcbh">CLIENTES NACIONAIS</div><div class="cpst">${card('nac','todos','Todos',n.todos,sm(n.todos))}${card('nac','venc','Vencidos',n.venc,sm(n.venc),1)}${card('nac','pagos','Pagos',n.pagos,smP(n.pagos))}${card('nac','avencer','A vencer',n.avencer,sm(n.avencer))}</div></div>
    <div><div class="rcbh">CLIENTES INTERNACIONAIS</div><div class="cpst">${card('int','todos','Todos',i.todos,sm(i.todos))}${card('int','venc','Faturados',i.venc,sm(i.venc))}${card('int','nb','Disponíveis',i.nb,0,0,'').replace(/<span class="cpb">[^<]*<\/span>/,'<span class="cpb">M.E. '+brl(i.nb.reduce((t,a)=>t+cambME(a),0))+'</span>')}${card('int','bx','Baixados',i.bx,smP(i.bx))}</div></div></div></div>`}
 function rcPlanHtml(){if(!RCPLAN)return'';const S=rcSets(),[g,k]=RCPLAN.k.split('|'),L=[...S[g][k]].sort((a,b)=>(RCPLAN.k==='int|venc'?emisOf(a).localeCompare(emisOf(b)):0)||a.venc.localeCompare(b.venc)||String(a.nome).localeCompare(String(b.nome)));
@@ -1374,7 +1411,7 @@ R.programacao=()=>{
   const grupos=[];for(const a of lista){const g=grupos[grupos.length-1];if(g&&g.d===a.venc)g.it.push(a);else grupos.push({d:a.venc,it:[a]})}
   const lim=v.lim||1e9,gShow=[];let n=0;for(const g of grupos){if(n>=lim)break;gShow.push(g);n+=g.it.length}
   const verbo=v.tipo==='PAGAR'?'pagar':'receber';
-  return top(REC?'Contas a Receber':'Contas a Pagar','O que precisa ser '+(v.tipo==='PAGAR'?'pago':'recebido')+(REC?' pelos clientes: duplicatas das notas de venda em aberto, por data de vencimento.':': duplicatas das notas e compromissos em aberto, por data de vencimento.')+(REC?' Clique num quadro verde para abrir a lista correspondente; a baixa no câmbio é feita na lista de <b>Disponíveis</b> (clientes internacionais).':' Procurar abre os filtros; o botão de cada título abre a janela de pagamento.'),'<div></div>')+
+  return top(REC?'Contas a Receber':'Contas a Pagar','O que precisa ser '+(v.tipo==='PAGAR'?'pago':'recebido')+(REC?' pelos clientes: duplicatas das notas de venda em aberto, por data de vencimento.':': duplicatas das notas e compromissos em aberto, por data de vencimento.')+(REC?' Clique num quadro para abrir a lista correspondente; a baixa no câmbio é feita na lista de <b>Disponíveis</b> (clientes internacionais).':' Procurar abre os filtros; o botão de cada título abre a janela de pagamento.'),'<div></div>',REC?{per:rcPer(),bx:'<button type="button" class="s cpconf" data-conf="receber" title="conferir quem pagou e quando">🔎 Conferência</button>'}:null)+
   (v.fopen?`<div class="avmodal mensmodal" role="dialog" aria-label="procurar"><div class="avmbox" style="width:min(880px,96vw);max-height:88vh;overflow:auto;padding:0"><div class="box" style="padding:10px 12px"><div class="form"><div class="blk" style="grid-template-columns:repeat(4,minmax(0,1fr))">
     <div class="sect">Procurar em ${REC?'Contas a Receber':'Contas a Pagar'}</div>
     <label class="c1">De (vencimento)<input type="date" data-g="de" value="${esc(v.de||'')}"></label>
@@ -1388,7 +1425,7 @@ R.programacao=()=>{
    
     <div class="ctl full"><button type="button" id="gFClose">Fechar</button><button type="button" class="g" id="gLimpaF">limpar filtros</button></div>
    </div></div></div></div></div>`:'')+
-  `<div class="pstick">
+  `<div class="pstick${REC?' cpstick':''}">
    ${REC?rcHead():''}
    ${REC?'':`<div class="ctl" style="margin-bottom:6px"><button type="button" class="s" id="gFOpen">🔍 Procurar</button>
     ${(()=>{const ch=[v.de&&v.ate&&['Vencimento',dbr(v.de)+' a '+dbr(v.ate)],cod&&['Classificação',cod+' — '+cname(cod)],ref!==hoje()&&['Situação em',dbr(ref)]].filter(Boolean);return ch.map(([k,x])=>`<span class="chip">${esc(k)}: <b>${esc(x)}</b></span>`).join('')})()}</div>`}
@@ -1590,10 +1627,9 @@ R.mensais=()=>{
       <div><span class="bl">Venc.</span><b>${a?dbr(a.venc):''}</b></div>
       <div class="bv mbtns">${on?`<button type="button" class="pgxbtn g" data-mact="alt|${esc(m.id)}">Alterar</button><button type="button" class="pgxbtn g rd" data-mact="rem|${esc(m.id)}">Remover</button>${a&&!P?`<button type="button" class="pgxbtn pay" data-mpay="${esc(a.id)}">Pagar</button>`:'<button type="button" class="pgxbtn pay" disabled title="já pago">Pagar</button>'}`:`<span class="muted small">${m._isDel?'excluído':m.fim?'removido a partir de '+esc(mesNome(addMes(m.fim,1))):'desabilitado'}</span><button type="button" class="pgxbtn" data-mact="reat|${esc(m.id)}">Reativar</button>`}</div>
      </div></div>`};
-  return top('Contas a Pagar','Contratos (aluguéis, honorários, serviços) e obrigações (energia, água, plano de saúde, folha, FGTS, tributos, seguros) que se repetem todo mês. Cada um entra sozinho em Contas a Pagar e no Fluxo de Caixa no dia do vencimento. <b>Novo, alterar e remover contrato pedem senha</b> e atualizam Contas a Pagar e o Fluxo de Caixa na hora.','<div></div>')+
-  `<div class="pstick"><div class="cpbar">
-    <div class="cpper"><label>De<input type="date" id="mDe" value="${esc(mes+'-01')}"></label><label>Até<input type="date" id="mAte" value="${esc(fimMes(mes))}"></label><button type="button" class="g s" id="mPad">Período padrão</button><button type="button" class="s" data-conf="pagar" title="conferir quem foi pago e quando">🔎 Conferência</button><span class="cpn">${SC.length}</span></div>
-    <div class="cpst">${[['','Todos',SC,sP(SC)],['venc','Vencidos',cVc,sP(cVc)],['pagos','Pagos',cPg,sG(cPg)],['avencer','A vencer',cAv,sP(cAv)]].concat(cAx.length?[['aext','Sem extrato · venceram depois de '+dbr(ui.database),cAx,sP(cAx)]]:[]).map(([k,t,L,val])=>`<div class="cpwrap"><button type="button" class="cpcard ${ST===k?'on':''} ${k==='venc'&&L.length?'cpred':''} ${k==='aext'?'cpext':''}" data-mst="${k}" aria-pressed="${ST===k}"><span class="cph">${t} ${L.length}</span><span class="cpb">${k===''?'R$ ':''}${brl(val)}</span></button><button type="button" class="cplupa" data-mlst="${k||'todos'}" title="abrir a lista de ${t}" aria-label="abrir a lista de ${t}">🔍</button></div>`).join('')}</div>
+  return top('Contas a Pagar','Contratos (aluguéis, honorários, serviços) e obrigações (energia, água, plano de saúde, folha, FGTS, tributos, seguros) que se repetem todo mês. Cada um entra sozinho em Contas a Pagar e no Fluxo de Caixa no dia do vencimento. <b>Novo, alterar e remover contrato pedem senha</b> e atualizam Contas a Pagar e o Fluxo de Caixa na hora.','<div></div>',{per:`<div class="cpper cpper1"><label>De<input type="date" id="mDe" value="${esc(mes+'-01')}"></label><label>Até<input type="date" id="mAte" value="${esc(fimMes(mes))}"></label><button type="button" class="g s" id="mPad">Período padrão</button><span class="cpn" title="títulos no período">${SC.length}</span></div>`,bx:'<button type="button" class="s cpconf" data-conf="pagar" title="conferir quem foi pago e quando">🔎 Conferência</button>'})+
+  `<div class="pstick cpstick"><div class="cpbar">
+    <div class="cpst">${[['','Todos',SC,sP(SC)],['venc','Vencidos',cVc,sP(cVc)],['pagos','Pagos',cPg,sG(cPg)],['avencer','A vencer',cAv,sP(cAv)]].concat([['aext','Sem extrato',cAx,sP(cAx),'venceram depois de '+dbr(ui.database)]]).map(([k,t,L,val,sub])=>`<div class="cpwrap"><button type="button" class="cpcard ${ST===k?'on':''} ${k==='venc'&&L.length?'cpred':''} ${k==='aext'?'cpext':''}" data-mst="${k}" aria-pressed="${ST===k}"><span class="cph">${t} ${L.length}</span><span class="cpb">${k===''?'R$ ':''}${brl(val)}${sub?`<span class="cpsub">${esc(sub)}</span>`:''}</span></button><button type="button" class="cplupa" data-mlst="${k||'todos'}" title="abrir a lista de ${t}" aria-label="abrir a lista de ${t}">🔍</button></div>`).join('')}</div>
   </div>
   <div class="tabgrid">
    ${[['Contrato','Contratos',`<button type="button" class="s avplanbtn mnovo" data-mnovo="Contrato">+ Novo contrato</button><button type="button" class="s avplanbtn" data-ctplan="${esc(mes)}||Contrato">▾ Expandir</button>`],
@@ -2787,7 +2823,7 @@ function fxEnvHtml(){if(!FXENV)return'';const tp=FXENV.tp,REC=tp==='RECEBER',S=F
 let BUSCA=null;
 const BSC={'Contas a Pagar':'pagar','Contas a Receber':'receber','Fluxo de Caixa':'fluxo','Fornecedores, clientes e regras':'cad'};
 const bNorm=t=>String(t||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase();
-function buscaBar(sc){return`<form class="buscabar" id="fBusca" data-sc="${sc}" role="search" style="display:flex;gap:8px;align-items:center;margin:0 0 10px"><input type="search" name="q" aria-label="buscar" placeholder="🔎 Buscar ${sc==='pagar'?'fornecedor':sc==='receber'?'cliente':'cliente / fornecedor'} ou NF" value="${esc(BUSCA&&BUSCA.sc===sc?BUSCA.q:'')}" style="flex:1;max-width:520px;height:40px;font-size:15px"><button type="submit">Buscar</button></form>`}
+function buscaBar(sc,bx=''){return`<form class="buscabar" id="fBusca" data-sc="${sc}" role="search" style="display:flex;gap:8px;align-items:center;margin:0 0 10px"><input type="search" name="q" aria-label="buscar" placeholder="🔎 Buscar ${sc==='pagar'?'fornecedor':sc==='receber'?'cliente':'cliente / fornecedor'} ou NF" value="${esc(BUSCA&&BUSCA.sc===sc?BUSCA.q:'')}" style="flex:1;max-width:520px;height:40px;font-size:15px"><button type="submit">Buscar</button>${bx}</form>`}
 function buscaMatch(q){const T=bNorm(q).split(/\s+/).filter(Boolean);return txt=>{const X=bNorm(txt);return T.every(t=>X.includes(t))}}
 function buscaHtml(){if(!BUSCA)return'';const sc=BUSCA.sc,q=BUSCA.q||'',m=buscaMatch(q),ok=q.trim().length>=2;
   const tp=sc==='pagar'?['PAGAR']:sc==='receber'?['RECEBER']:['PAGAR','RECEBER'];
@@ -3346,7 +3382,7 @@ document.addEventListener('submit',e=>{if(e.target.id!=='flogin')return;e.preven
 let dbRT=null;function dbRender(){if(dbRT)return;dbRT=setTimeout(()=>{dbRT=null;render()},150)}
 function render(){
   if(!base)return;document.body.classList.toggle('nonadm',capOn());if(!USR){$('#nav').innerHTML='<div class="co">LINER BRASIL</div><div class="sub">'+(ISFIS?'Fiscal':'Financeiro')+'</div>';$('#main').innerHTML=loginHtml();return}build();
-  const v=cur();syncPer(v);if(isArq(v))build();$('#nav').innerHTML=navHtml(pendencias());
+  const v=cur();document.body.dataset.v=v;syncPer(v);if(isArq(v))build();$('#nav').innerHTML=navHtml(pendencias());
   $('#main').innerHTML=gateHtml()+pgxHtml()+payHtml()+nfEdHtml()+triFavHtml()+triTitHtml()+triHtml()+ctPlanHtml()+rcPlanHtml()+mlstHtml()+cpRdHtml()+rcRdHtml()+cpConfHtml()+buscaHtml()+fxEnvHtml()+sendHtml()+rcConfHtml()+fxSheetHtml()+insqHtml()+confHtml()+R[v]();if(CTPLAN&&CTPLAN.hl){const e=document.getElementById('ctHl');if(e)e.scrollIntoView({block:'center'})}
   if(capOn())document.querySelectorAll('#main button').forEach(b=>{const tx=(b.textContent||'').trim();if(/^(Gravar|Cadastrar)/.test(tx)&&!/^Gravar no sistema/.test(tx)&&b.id!=='gateOk'){b.textContent='Enviar para Confirmação →';b.title='nada é gravado agora: a ação vai para a tela Confirmação e só vale depois de aprovada'}});
 }
