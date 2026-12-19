@@ -374,11 +374,13 @@ body[data-v="mensais"] main,body[data-v="receber"] main{max-width:1600px}
 .rcbar .rcgrid{grid-column:1/-1}
 @media(max-width:1000px){.cpbar>.cpst,.tabgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.cpbar>.cpst .cpwrap:nth-child(5){grid-column:1/-1}}
 /* Contas a Pagar: período no alto; faixas bege com espaços iguais; quadros um pouco abaixo */
-body[data-v="mensais"] .cpper1{max-width:640px;margin:0 0 12px}
+body[data-v="mensais"]{--cpW:900px}
+body[data-v="mensais"] .cpper1{max-width:var(--cpW);margin:0 0 12px}
+body[data-v="mensais"] .buscabar{max-width:var(--cpW)}
 body[data-v="mensais"] .buscabar{margin:0 0 12px!important}
-body[data-v="mensais"] .buscabar .cpconf{margin-left:24px}
-body[data-v="mensais"] .nav3{margin:0 0 12px!important}
-body[data-v="mensais"] .pdwarn{margin:0}
+body[data-v="mensais"] .buscabar .cpconf{margin-left:auto}
+body[data-v="mensais"] .nav3{margin:0 0 12px!important;max-width:var(--cpW);justify-content:space-between}
+body[data-v="mensais"] .pdwarn{margin:0;max-width:var(--cpW)}
 body[data-v="mensais"] .cpstick{margin-top:14px;padding-top:12px}
 .cpcard .cpsub{display:block;font-size:11.5px;font-weight:400;color:var(--mut)}
 /* Cores claras e discretas: Contas a Pagar em terracota, Contas a Receber em azul */
