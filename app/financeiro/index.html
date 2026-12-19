@@ -374,14 +374,16 @@ body[data-v="mensais"] main,body[data-v="receber"] main{max-width:1600px}
 .rcbar .rcgrid{grid-column:1/-1}
 @media(max-width:1000px){.cpbar>.cpst,.tabgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.cpbar>.cpst .cpwrap:nth-child(5){grid-column:1/-1}}
 /* Contas a Pagar: período no alto; faixas bege com espaços iguais; quadros um pouco abaixo */
-body[data-v="mensais"]{--cpW:900px}
-body[data-v="mensais"] .cpper1{max-width:var(--cpW);margin:0 0 12px}
-body[data-v="mensais"] .buscabar{max-width:var(--cpW)}
-body[data-v="mensais"] .buscabar{margin:0 0 12px!important}
-body[data-v="mensais"] .buscabar .cpconf{margin-left:auto}
-body[data-v="mensais"] .nav3{margin:0 0 12px!important;max-width:var(--cpW);justify-content:space-between}
-body[data-v="mensais"] .pdwarn{margin:0;max-width:var(--cpW)}
-body[data-v="mensais"] .cpstick{margin-top:14px;padding-top:12px}
+body:is([data-v="mensais"],[data-v="receber"]){--cpW:900px}
+body:is([data-v="mensais"],[data-v="receber"]) .cpper1{max-width:var(--cpW);margin:0 0 12px}
+body:is([data-v="mensais"],[data-v="receber"]) .buscabar{max-width:var(--cpW)}
+body:is([data-v="mensais"],[data-v="receber"]) .buscabar{margin:0 0 12px!important}
+body:is([data-v="mensais"],[data-v="receber"]) .buscabar .cpconf{margin-left:auto}
+body:is([data-v="mensais"],[data-v="receber"]) .nav3{margin:0 0 12px!important;max-width:var(--cpW);justify-content:space-between}
+body:is([data-v="mensais"],[data-v="receber"]) .pdwarn{margin:0;max-width:var(--cpW)}
+body:is([data-v="mensais"],[data-v="receber"]) .cpstick{margin-top:14px;padding-top:12px}
+.rcper{gap:6px;flex-wrap:nowrap;white-space:nowrap}.rcper label{gap:3px}.rcper button{padding:0 8px!important}.rcper .rcmodo1{border:0;background:transparent;padding:0;min-height:0;margin:0;gap:4px 6px}.rcper .rcmodo1 b{white-space:nowrap}
+body[data-v="receber"] .rcbar .rcgrid{margin-top:2px}
 .cpcard .cpsub{display:block;font-size:11.5px;font-weight:400;color:var(--mut)}
 /* Cores claras e discretas: Contas a Pagar em terracota, Contas a Receber em azul */
 body[data-v="mensais"]{--cpH:#F7E4DC;--cpHt:#7A3B22;--cpHon:#EDC9BA;--cpRing:#E2AE99;--cpB:#D9B3A4;--cpBtn:#FCF1EC;--cpBtnH:#F5DED4}
@@ -1302,14 +1304,14 @@ function rcSets(){const v=PV(),ref=hoje(),de=v.de||ui.pDe,ate=v.ate||ui.pAte,inP
   return{nac:{todos:N,venc:N.filter(a=>!pg(a)&&a.venc<ref),pagos:N.filter(pg),avencer:N.filter(a=>!pg(a)&&a.venc>=ref)},
     int:{todos:IP,venc:I.filter(a=>{const e=emisOf(a);return e&&e>=de&&e<=ate}),nb:I.filter(a=>!pg(a)&&a.cambDisp&&cambDt(a)<=ate),bx:I.filter(a=>pg(a)&&a.dtBaixa>=de&&a.dtBaixa<=ate)},de,ate,nbLab:'pagos pelo cliente até '+dbr(ate)+' e ainda não baixados no câmbio'}}
 const RC_T={'nac|todos':'Clientes Nacionais · Todos','nac|venc':'Clientes Nacionais · Vencidos','nac|pagos':'Clientes Nacionais · Pagos','nac|avencer':'Clientes Nacionais · A vencer','int|todos':'Clientes Internacionais · Todos','int|venc':'Clientes Internacionais · Faturados (notas emitidas no período)','int|nb':'Clientes Internacionais · Disponíveis','int|bx':'Clientes Internacionais · Baixados'};
+function rcPer(){const S=rcSets(),n=S.nac,i=S.int;return`<div class="cpper cpper1 rcper"><label>De<input type="date" data-g="de" value="${esc(S.de)}"></label><label>Até<input type="date" data-g="ate" value="${esc(S.ate)}"></label><button type="button" class="g s" id="rcPad">Período padrão</button>${(()=>{const v=PV(),M=v.rmodo||'per';return`<div class="rcmodo rcmodo1"><span class="segm" role="group" aria-label="consulta">${[['dia','Por dia'],['mes','Por mês'],['per','Por período']].map(([k,t])=>`<button type="button" class="${M===k?'on':''}" data-rcm="${k}">${t}</button>`).join('')}</span>
+     ${M==='dia'?`<button type="button" class="g s" data-rcnav="-1" aria-label="dia anterior">‹</button><b>${dbr(S.de)}${S.de===hoje()?' (hoje)':''}</b><button type="button" class="g s" data-rcnav="1" aria-label="próximo dia">›</button>${S.de!==hoje()?'<button type="button" class="g s" data-rcm="dia" data-rchoje="1">hoje</button>':''}`
+     :M==='mes'?`<button type="button" class="g s" data-rcnav="-1" aria-label="mês anterior">‹</button><b>${mesNome(S.de.slice(0,7))}</b><button type="button" class="g s" data-rcnav="1" aria-label="próximo mês">›</button>`
+     :``}</div>`})()}<span class="cpn">${n.todos.length+i.todos.length}</span></div>`}
 function rcHead(){const S=rcSets(),sm=L=>L.reduce((t,a)=>t+(+a.valor||0),0),smP=L=>{const seen=new Set();return L.reduce((t,a)=>{if(a.viaLanc){if(seen.has(a.viaLanc))return t;seen.add(a.viaLanc);const P=pgInfo(a);return t+(P?+P.valor||0:0)}return t+(+a.valor||0)},0)};
   const card=(g,k,t,L,val,red,ex)=>`<button type="button" class="cpcard ${red&&L.length?'cpred':''}" data-rcl="${g}|${k}"><span class="cph">${t} ${L.length}</span><span class="cpb">${k==='todos'?'R$ ':''}${brl(val)}</span>${ex?`<span class="small muted" style="display:block">${ex}</span>`:''}</button>`,smR=L=>L.filter(a=>!a.moeda).reduce((t,a)=>t+(+a.valor||0),0),exME=L=>{const M=L.filter(a=>a.moeda);return M.length?'+ M.E. '+brl(M.reduce((t,a)=>t+(+a.valor||0),0))+' ('+M.length+' sem valor em R$)':''};
   const n=S.nac,i=S.int;
-  return`<div class="cpbar rcbar"><div class="cpper"><label>De<input type="date" data-g="de" value="${esc(S.de)}"></label><label>Até<input type="date" data-g="ate" value="${esc(S.ate)}"></label><button type="button" class="g s" id="rcPad">Período padrão</button><button type="button" class="s" data-conf="receber" title="conferir quem pagou e quando">🔎 Conferência</button><span class="cpn">${n.todos.length+i.todos.length}</span></div>
-   ${(()=>{const v=PV(),M=v.rmodo||'per';return`<div class="rcmodo"><span class="segm" role="group" aria-label="consulta">${[['dia','Por dia'],['mes','Por mês'],['per','Por período']].map(([k,t])=>`<button type="button" class="${M===k?'on':''}" data-rcm="${k}">${t}</button>`).join('')}</span>
-     ${M==='dia'?`<button type="button" class="g s" data-rcnav="-1" aria-label="dia anterior">‹</button><b>${dbr(S.de)}${S.de===hoje()?' (hoje)':''}</b><button type="button" class="g s" data-rcnav="1" aria-label="próximo dia">›</button>${S.de!==hoje()?'<button type="button" class="g s" data-rcm="dia" data-rchoje="1">hoje</button>':''}`
-     :M==='mes'?`<button type="button" class="g s" data-rcnav="-1" aria-label="mês anterior">‹</button><b>${mesNome(S.de.slice(0,7))}</b><button type="button" class="g s" data-rcnav="1" aria-label="próximo mês">›</button>`
-     :`<span class="small muted">use De / Até acima</span>`}</div>`})()}
+  return`<div class="cpbar rcbar">
    <div class="rcgrid"><div><div class="rcbh">CLIENTES NACIONAIS</div><div class="cpst">${card('nac','todos','Todos',n.todos,sm(n.todos))}${card('nac','venc','Vencidos',n.venc,sm(n.venc),1)}${card('nac','pagos','Pagos',n.pagos,smP(n.pagos))}${card('nac','avencer','A vencer',n.avencer,sm(n.avencer))}</div></div>
    <div><div class="rcbh">CLIENTES INTERNACIONAIS</div><div class="cpst">${card('int','todos','Todos',i.todos,sm(i.todos))}${card('int','venc','Faturados',i.venc,sm(i.venc))}${card('int','nb','Disponíveis',i.nb,0,0,'').replace(/<span class="cpb">[^<]*<\/span>/,'<span class="cpb">M.E. '+brl(i.nb.reduce((t,a)=>t+cambME(a),0))+'</span>')}${card('int','bx','Baixados',i.bx,smP(i.bx))}</div></div></div></div>`}
 function rcPlanHtml(){if(!RCPLAN)return'';const S=rcSets(),[g,k]=RCPLAN.k.split('|'),L=[...S[g][k]].sort((a,b)=>(RCPLAN.k==='int|venc'?emisOf(a).localeCompare(emisOf(b)):0)||a.venc.localeCompare(b.venc)||String(a.nome).localeCompare(String(b.nome)));
@@ -1409,7 +1411,7 @@ R.programacao=()=>{
   const grupos=[];for(const a of lista){const g=grupos[grupos.length-1];if(g&&g.d===a.venc)g.it.push(a);else grupos.push({d:a.venc,it:[a]})}
   const lim=v.lim||1e9,gShow=[];let n=0;for(const g of grupos){if(n>=lim)break;gShow.push(g);n+=g.it.length}
   const verbo=v.tipo==='PAGAR'?'pagar':'receber';
-  return top(REC?'Contas a Receber':'Contas a Pagar','O que precisa ser '+(v.tipo==='PAGAR'?'pago':'recebido')+(REC?' pelos clientes: duplicatas das notas de venda em aberto, por data de vencimento.':': duplicatas das notas e compromissos em aberto, por data de vencimento.')+(REC?' Clique num quadro para abrir a lista correspondente; a baixa no câmbio é feita na lista de <b>Disponíveis</b> (clientes internacionais).':' Procurar abre os filtros; o botão de cada título abre a janela de pagamento.'),'<div></div>')+
+  return top(REC?'Contas a Receber':'Contas a Pagar','O que precisa ser '+(v.tipo==='PAGAR'?'pago':'recebido')+(REC?' pelos clientes: duplicatas das notas de venda em aberto, por data de vencimento.':': duplicatas das notas e compromissos em aberto, por data de vencimento.')+(REC?' Clique num quadro para abrir a lista correspondente; a baixa no câmbio é feita na lista de <b>Disponíveis</b> (clientes internacionais).':' Procurar abre os filtros; o botão de cada título abre a janela de pagamento.'),'<div></div>',REC?{per:rcPer(),bx:'<button type="button" class="s cpconf" data-conf="receber" title="conferir quem pagou e quando">🔎 Conferência</button>'}:null)+
   (v.fopen?`<div class="avmodal mensmodal" role="dialog" aria-label="procurar"><div class="avmbox" style="width:min(880px,96vw);max-height:88vh;overflow:auto;padding:0"><div class="box" style="padding:10px 12px"><div class="form"><div class="blk" style="grid-template-columns:repeat(4,minmax(0,1fr))">
     <div class="sect">Procurar em ${REC?'Contas a Receber':'Contas a Pagar'}</div>
     <label class="c1">De (vencimento)<input type="date" data-g="de" value="${esc(v.de||'')}"></label>
@@ -1423,7 +1425,7 @@ R.programacao=()=>{
    
     <div class="ctl full"><button type="button" id="gFClose">Fechar</button><button type="button" class="g" id="gLimpaF">limpar filtros</button></div>
    </div></div></div></div></div>`:'')+
-  `<div class="pstick">
+  `<div class="pstick${REC?' cpstick':''}">
    ${REC?rcHead():''}
    ${REC?'':`<div class="ctl" style="margin-bottom:6px"><button type="button" class="s" id="gFOpen">🔍 Procurar</button>
     ${(()=>{const ch=[v.de&&v.ate&&['Vencimento',dbr(v.de)+' a '+dbr(v.ate)],cod&&['Classificação',cod+' — '+cname(cod)],ref!==hoje()&&['Situação em',dbr(ref)]].filter(Boolean);return ch.map(([k,x])=>`<span class="chip">${esc(k)}: <b>${esc(x)}</b></span>`).join('')})()}</div>`}
