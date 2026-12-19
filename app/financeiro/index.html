@@ -373,6 +373,13 @@ body[data-v="mensais"] main,body[data-v="receber"] main{max-width:1600px}
 .rcbar .cpper,.rcbar .rcmodo{max-width:none}
 .rcbar .rcgrid{grid-column:1/-1}
 @media(max-width:1000px){.cpbar>.cpst,.tabgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.cpbar>.cpst .cpwrap:nth-child(5){grid-column:1/-1}}
+/* Contas a Pagar: período no alto; faixas bege com espaços iguais; quadros um pouco abaixo */
+body[data-v="mensais"] .cpper1{max-width:640px;margin:0 0 12px}
+body[data-v="mensais"] .buscabar{margin:0 0 12px!important}
+body[data-v="mensais"] .buscabar .cpconf{margin-left:24px}
+body[data-v="mensais"] .nav3{margin:0 0 12px!important}
+body[data-v="mensais"] .pdwarn{margin:0}
+body[data-v="mensais"] .cpstick{margin-top:14px;padding-top:12px}
 .cpcard .cpsub{display:block;font-size:11.5px;font-weight:400;color:var(--mut)}
 /* Cores claras e discretas: Contas a Pagar em terracota, Contas a Receber em azul */
 body[data-v="mensais"]{--cpH:#F7E4DC;--cpHt:#7A3B22;--cpHon:#EDC9BA;--cpRing:#E2AE99;--cpB:#D9B3A4;--cpBtn:#FCF1EC;--cpBtnH:#F5DED4}
@@ -811,7 +818,7 @@ function monthCtl(){
   const opts=[...ms].sort().map(m=>`<option value="${m}" ${m===ui.mes?'selected':''}>${esc(mesNome(m))}</option>`).join('');
   return`<div class="ctl"><span style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">${perBadge()}</span><label>Mês de trabalho<select id="selMes">${opts}</select></label><label>Data-base dos vencidos<input type="date" id="inBase" value="${esc(ui.database)}"></label></div>`;
 }
-function top(t,p,extra=''){const pn=USR?pendN():0;return`${USR?`<div class="usrtop"><span>👤 <b>${esc(USR.nome)}</b>${isAdm()?' · ações gravam na hora':' · ações vão para Confirmação'}</span><button type="button" class="s" id="logoutBtn2">Trocar usuário / sair</button></div>`:''}<div class="top"><div><h1>${esc(t)}</h1><p>${p}</p></div>${extra||monthCtl()}</div>${NAV3[t]?nav3Bar(NAV3[t]):''}${BSC[t]?buscaBar(BSC[t]):''}${pn&&cur()!=='confirmacao'?`<div class="pdwarn">⏳ <span><b>${pn} ação(ões)</b> aguardando aprovação na tela <a href="#confirmacao">Confirmação</a>. Até serem aprovadas, os títulos continuam como estavam.</span></div>`:''}${dbOK?'':'<div class="banner">Modo de demonstração: as alterações valem só nesta janela e não ficam gravadas.</div>'}`}
+function top(t,p,extra='',o=null){const pn=USR?pendN():0;return`${USR?`<div class="usrtop"><span>👤 <b>${esc(USR.nome)}</b>${isAdm()?' · ações gravam na hora':' · ações vão para Confirmação'}</span><button type="button" class="s" id="logoutBtn2">Trocar usuário / sair</button></div>`:''}<div class="top"><div><h1>${esc(t)}</h1><p>${p}</p></div>${extra||monthCtl()}</div>${o&&o.per?o.per+(BSC[t]?buscaBar(BSC[t],o.bx||''):'')+(NAV3[t]?nav3Bar(NAV3[t]):''):(NAV3[t]?nav3Bar(NAV3[t]):'')+(BSC[t]?buscaBar(BSC[t]):'')}${pn&&cur()!=='confirmacao'?`<div class="pdwarn">⏳ <span><b>${pn} ação(ões)</b> aguardando aprovação na tela <a href="#confirmacao">Confirmação</a>. Até serem aprovadas, os títulos continuam como estavam.</span></div>`:''}${dbOK?'':'<div class="banner">Modo de demonstração: as alterações valem só nesta janela e não ficam gravadas.</div>'}`}
 const go=(v,f)=>{view[v]={...(view[v]||{}),...f,pg:0};location.hash=v;render()};
 
 // ---------- telas ----------
@@ -1616,9 +1623,8 @@ R.mensais=()=>{
       <div><span class="bl">Venc.</span><b>${a?dbr(a.venc):''}</b></div>
       <div class="bv mbtns">${on?`<button type="button" class="pgxbtn g" data-mact="alt|${esc(m.id)}">Alterar</button><button type="button" class="pgxbtn g rd" data-mact="rem|${esc(m.id)}">Remover</button>${a&&!P?`<button type="button" class="pgxbtn pay" data-mpay="${esc(a.id)}">Pagar</button>`:'<button type="button" class="pgxbtn pay" disabled title="já pago">Pagar</button>'}`:`<span class="muted small">${m._isDel?'excluído':m.fim?'removido a partir de '+esc(mesNome(addMes(m.fim,1))):'desabilitado'}</span><button type="button" class="pgxbtn" data-mact="reat|${esc(m.id)}">Reativar</button>`}</div>
      </div></div>`};
-  return top('Contas a Pagar','Contratos (aluguéis, honorários, serviços) e obrigações (energia, água, plano de saúde, folha, FGTS, tributos, seguros) que se repetem todo mês. Cada um entra sozinho em Contas a Pagar e no Fluxo de Caixa no dia do vencimento. <b>Novo, alterar e remover contrato pedem senha</b> e atualizam Contas a Pagar e o Fluxo de Caixa na hora.','<div></div>')+
-  `<div class="pstick"><div class="cpbar">
-    <div class="cpper"><label>De<input type="date" id="mDe" value="${esc(mes+'-01')}"></label><label>Até<input type="date" id="mAte" value="${esc(fimMes(mes))}"></label><button type="button" class="g s" id="mPad">Período padrão</button><button type="button" class="s" data-conf="pagar" title="conferir quem foi pago e quando">🔎 Conferência</button><span class="cpn">${SC.length}</span></div>
+  return top('Contas a Pagar','Contratos (aluguéis, honorários, serviços) e obrigações (energia, água, plano de saúde, folha, FGTS, tributos, seguros) que se repetem todo mês. Cada um entra sozinho em Contas a Pagar e no Fluxo de Caixa no dia do vencimento. <b>Novo, alterar e remover contrato pedem senha</b> e atualizam Contas a Pagar e o Fluxo de Caixa na hora.','<div></div>',{per:`<div class="cpper cpper1"><label>De<input type="date" id="mDe" value="${esc(mes+'-01')}"></label><label>Até<input type="date" id="mAte" value="${esc(fimMes(mes))}"></label><button type="button" class="g s" id="mPad">Período padrão</button><span class="cpn" title="títulos no período">${SC.length}</span></div>`,bx:'<button type="button" class="s cpconf" data-conf="pagar" title="conferir quem foi pago e quando">🔎 Conferência</button>'})+
+  `<div class="pstick cpstick"><div class="cpbar">
     <div class="cpst">${[['','Todos',SC,sP(SC)],['venc','Vencidos',cVc,sP(cVc)],['pagos','Pagos',cPg,sG(cPg)],['avencer','A vencer',cAv,sP(cAv)]].concat([['aext','Sem extrato',cAx,sP(cAx),'venceram depois de '+dbr(ui.database)]]).map(([k,t,L,val,sub])=>`<div class="cpwrap"><button type="button" class="cpcard ${ST===k?'on':''} ${k==='venc'&&L.length?'cpred':''} ${k==='aext'?'cpext':''}" data-mst="${k}" aria-pressed="${ST===k}"><span class="cph">${t} ${L.length}</span><span class="cpb">${k===''?'R$ ':''}${brl(val)}${sub?`<span class="cpsub">${esc(sub)}</span>`:''}</span></button><button type="button" class="cplupa" data-mlst="${k||'todos'}" title="abrir a lista de ${t}" aria-label="abrir a lista de ${t}">🔍</button></div>`).join('')}</div>
   </div>
   <div class="tabgrid">
@@ -2813,7 +2819,7 @@ function fxEnvHtml(){if(!FXENV)return'';const tp=FXENV.tp,REC=tp==='RECEBER',S=F
 let BUSCA=null;
 const BSC={'Contas a Pagar':'pagar','Contas a Receber':'receber','Fluxo de Caixa':'fluxo','Fornecedores, clientes e regras':'cad'};
 const bNorm=t=>String(t||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase();
-function buscaBar(sc){return`<form class="buscabar" id="fBusca" data-sc="${sc}" role="search" style="display:flex;gap:8px;align-items:center;margin:0 0 10px"><input type="search" name="q" aria-label="buscar" placeholder="🔎 Buscar ${sc==='pagar'?'fornecedor':sc==='receber'?'cliente':'cliente / fornecedor'} ou NF" value="${esc(BUSCA&&BUSCA.sc===sc?BUSCA.q:'')}" style="flex:1;max-width:520px;height:40px;font-size:15px"><button type="submit">Buscar</button></form>`}
+function buscaBar(sc,bx=''){return`<form class="buscabar" id="fBusca" data-sc="${sc}" role="search" style="display:flex;gap:8px;align-items:center;margin:0 0 10px"><input type="search" name="q" aria-label="buscar" placeholder="🔎 Buscar ${sc==='pagar'?'fornecedor':sc==='receber'?'cliente':'cliente / fornecedor'} ou NF" value="${esc(BUSCA&&BUSCA.sc===sc?BUSCA.q:'')}" style="flex:1;max-width:520px;height:40px;font-size:15px"><button type="submit">Buscar</button>${bx}</form>`}
 function buscaMatch(q){const T=bNorm(q).split(/\s+/).filter(Boolean);return txt=>{const X=bNorm(txt);return T.every(t=>X.includes(t))}}
 function buscaHtml(){if(!BUSCA)return'';const sc=BUSCA.sc,q=BUSCA.q||'',m=buscaMatch(q),ok=q.trim().length>=2;
   const tp=sc==='pagar'?['PAGAR']:sc==='receber'?['RECEBER']:['PAGAR','RECEBER'];
