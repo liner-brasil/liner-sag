@@ -366,12 +366,29 @@ details summary{cursor:pointer;font-weight:600;padding:6px 0}
 /* Contas a Pagar e a Receber: ocupar a largura da tela de forma equilibrada */
 body[data-v="mensais"] main,body[data-v="receber"] main{max-width:1600px}
 .cpbar{grid-template-columns:minmax(0,1fr)}
-.cpbar>.cpst{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 14px}
+.cpbar>.cpst{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px 14px}
+.cpbar>.cpst .cpwrap:nth-child(5){grid-column:auto}
 .tabgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .rcbar{grid-template-columns:repeat(auto-fit,minmax(min(100%,560px),1fr));gap:10px 18px}
 .rcbar .cpper,.rcbar .rcmodo{max-width:none}
 .rcbar .rcgrid{grid-column:1/-1}
-@media(max-width:1000px){.cpbar>.cpst,.tabgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1000px){.cpbar>.cpst,.tabgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.cpbar>.cpst .cpwrap:nth-child(5){grid-column:1/-1}}
+.cpcard .cpsub{display:block;font-size:11.5px;font-weight:400;color:var(--mut)}
+/* Cores claras e discretas: Contas a Pagar em terracota, Contas a Receber em azul */
+body[data-v="mensais"]{--cpH:#F7E4DC;--cpHt:#7A3B22;--cpHon:#EDC9BA;--cpRing:#E2AE99;--cpB:#D9B3A4;--cpBtn:#FCF1EC;--cpBtnH:#F5DED4}
+body[data-v="receber"]{--cpH:#DFEBF7;--cpHt:#1F4A73;--cpHon:#C2D8EF;--cpRing:#93B6DD;--cpB:#A9C3DE;--cpBtn:#F0F6FC;--cpBtnH:#DCE9F6}
+body[data-v="mensais"] .cpcard,body[data-v="receber"] .cpcard{border-color:var(--cpB)!important}
+body[data-v="mensais"] .cpcard .cph,body[data-v="receber"] .cpcard .cph{background:var(--cpH);color:var(--cpHt);font-weight:600}
+body[data-v="mensais"] .cpcard.on .cph,body[data-v="receber"] .cpcard.on .cph{background:var(--cpHon);font-weight:700}
+body[data-v="mensais"] .cpcard.on,body[data-v="receber"] .cpcard.on{box-shadow:0 0 0 3px var(--cpRing)}
+body[data-v="mensais"] .cpcard.cpext .cph{background:#F6EDD3;color:#6B4E00}
+body[data-v="mensais"] .cpcard.cpext.on .cph{background:#EBDDB0}
+body[data-v="mensais"] .tabgrid .tcol{border-color:var(--cpB)!important}
+body[data-v="mensais"] .tabgrid .tcol.on{box-shadow:0 0 0 3px var(--cpRing)!important}
+body[data-v="mensais"] .tabgrid .avplanbtn,body[data-v="mensais"] .tabgrid .mnovo{background:var(--cpBtn)!important;border:1px solid var(--cpB)!important;color:var(--cpHt)!important;font-weight:600}
+body[data-v="mensais"] .tabgrid .avplanbtn:hover,body[data-v="mensais"] .tabgrid .mnovo:hover{background:var(--cpBtnH)!important}
+body[data-v="mensais"] .tabgrid .tgb.on{background:var(--cpH)!important}
+body[data-v="receber"] .rcbh{border-color:var(--cpB);color:var(--cpHt);background:var(--cpBtn)}
 .confbk tr.cfrl td{background:#E3F1E8!important}.confbk tr.cfrs td{background:#B9E3C6!important;font-weight:600}.confbk tr.cfrs td:first-child{box-shadow:inset 4px 0 0 #1E7B4F}.confbk tr.cfra td{background:#FFE58A!important;font-weight:700}.confbk tr.cfra td:first-child{box-shadow:inset 4px 0 0 #B07A00}
 .lxexth label{flex-direction:row!important}.lxexth input[type=date]{height:28px;min-height:28px;padding:1px 4px;width:auto}.cfk{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:4px;vertical-align:-1px}.cfk.cfl{background:#E3F1E8;border:1px solid #9CC9A9}.cfk.cfs{background:#B9E3C6;border:1px solid #1E7B4F}.cfk.cfa{background:#FFE58A;border:1px solid #B07A00}
 #fz .box{background:#fff;border:1px solid #DDE1E7;border-radius:10px;padding:14px 16px;margin-bottom:14px}
@@ -1383,7 +1400,7 @@ R.programacao=()=>{
   const grupos=[];for(const a of lista){const g=grupos[grupos.length-1];if(g&&g.d===a.venc)g.it.push(a);else grupos.push({d:a.venc,it:[a]})}
   const lim=v.lim||1e9,gShow=[];let n=0;for(const g of grupos){if(n>=lim)break;gShow.push(g);n+=g.it.length}
   const verbo=v.tipo==='PAGAR'?'pagar':'receber';
-  return top(REC?'Contas a Receber':'Contas a Pagar','O que precisa ser '+(v.tipo==='PAGAR'?'pago':'recebido')+(REC?' pelos clientes: duplicatas das notas de venda em aberto, por data de vencimento.':': duplicatas das notas e compromissos em aberto, por data de vencimento.')+(REC?' Clique num quadro verde para abrir a lista correspondente; a baixa no câmbio é feita na lista de <b>Disponíveis</b> (clientes internacionais).':' Procurar abre os filtros; o botão de cada título abre a janela de pagamento.'),'<div></div>')+
+  return top(REC?'Contas a Receber':'Contas a Pagar','O que precisa ser '+(v.tipo==='PAGAR'?'pago':'recebido')+(REC?' pelos clientes: duplicatas das notas de venda em aberto, por data de vencimento.':': duplicatas das notas e compromissos em aberto, por data de vencimento.')+(REC?' Clique num quadro para abrir a lista correspondente; a baixa no câmbio é feita na lista de <b>Disponíveis</b> (clientes internacionais).':' Procurar abre os filtros; o botão de cada título abre a janela de pagamento.'),'<div></div>')+
   (v.fopen?`<div class="avmodal mensmodal" role="dialog" aria-label="procurar"><div class="avmbox" style="width:min(880px,96vw);max-height:88vh;overflow:auto;padding:0"><div class="box" style="padding:10px 12px"><div class="form"><div class="blk" style="grid-template-columns:repeat(4,minmax(0,1fr))">
     <div class="sect">Procurar em ${REC?'Contas a Receber':'Contas a Pagar'}</div>
     <label class="c1">De (vencimento)<input type="date" data-g="de" value="${esc(v.de||'')}"></label>
@@ -1602,7 +1619,7 @@ R.mensais=()=>{
   return top('Contas a Pagar','Contratos (aluguéis, honorários, serviços) e obrigações (energia, água, plano de saúde, folha, FGTS, tributos, seguros) que se repetem todo mês. Cada um entra sozinho em Contas a Pagar e no Fluxo de Caixa no dia do vencimento. <b>Novo, alterar e remover contrato pedem senha</b> e atualizam Contas a Pagar e o Fluxo de Caixa na hora.','<div></div>')+
   `<div class="pstick"><div class="cpbar">
     <div class="cpper"><label>De<input type="date" id="mDe" value="${esc(mes+'-01')}"></label><label>Até<input type="date" id="mAte" value="${esc(fimMes(mes))}"></label><button type="button" class="g s" id="mPad">Período padrão</button><button type="button" class="s" data-conf="pagar" title="conferir quem foi pago e quando">🔎 Conferência</button><span class="cpn">${SC.length}</span></div>
-    <div class="cpst">${[['','Todos',SC,sP(SC)],['venc','Vencidos',cVc,sP(cVc)],['pagos','Pagos',cPg,sG(cPg)],['avencer','A vencer',cAv,sP(cAv)]].concat(cAx.length?[['aext','Sem extrato · venceram depois de '+dbr(ui.database),cAx,sP(cAx)]]:[]).map(([k,t,L,val])=>`<div class="cpwrap"><button type="button" class="cpcard ${ST===k?'on':''} ${k==='venc'&&L.length?'cpred':''} ${k==='aext'?'cpext':''}" data-mst="${k}" aria-pressed="${ST===k}"><span class="cph">${t} ${L.length}</span><span class="cpb">${k===''?'R$ ':''}${brl(val)}</span></button><button type="button" class="cplupa" data-mlst="${k||'todos'}" title="abrir a lista de ${t}" aria-label="abrir a lista de ${t}">🔍</button></div>`).join('')}</div>
+    <div class="cpst">${[['','Todos',SC,sP(SC)],['venc','Vencidos',cVc,sP(cVc)],['pagos','Pagos',cPg,sG(cPg)],['avencer','A vencer',cAv,sP(cAv)]].concat([['aext','Sem extrato',cAx,sP(cAx),'venceram depois de '+dbr(ui.database)]]).map(([k,t,L,val,sub])=>`<div class="cpwrap"><button type="button" class="cpcard ${ST===k?'on':''} ${k==='venc'&&L.length?'cpred':''} ${k==='aext'?'cpext':''}" data-mst="${k}" aria-pressed="${ST===k}"><span class="cph">${t} ${L.length}</span><span class="cpb">${k===''?'R$ ':''}${brl(val)}${sub?`<span class="cpsub">${esc(sub)}</span>`:''}</span></button><button type="button" class="cplupa" data-mlst="${k||'todos'}" title="abrir a lista de ${t}" aria-label="abrir a lista de ${t}">🔍</button></div>`).join('')}</div>
   </div>
   <div class="tabgrid">
    ${[['Contrato','Contratos',`<button type="button" class="s avplanbtn mnovo" data-mnovo="Contrato">+ Novo contrato</button><button type="button" class="s avplanbtn" data-ctplan="${esc(mes)}||Contrato">▾ Expandir</button>`],
