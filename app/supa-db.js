@@ -7,7 +7,12 @@
   // Só o endereço oficial usa o banco oficial. Qualquer outro endereço
   // (sistema de teste teste.liner-sag.pages.dev, prévias de mudanças, computador local)
   // usa o banco de TESTE, com cópia dos dados: nada feito ali afeta os dados reais.
-  var OFICIAL = location.hostname === 'liner-sag.pages.dev';
+  // Endereço com ponto no final (liner-sag.pages.dev.) é o mesmo site: volta para o endereço normal
+  if (/\.$/.test(location.hostname)) {
+    location.replace(location.href.replace(location.host, location.host.replace(/\.(:|$)/, '$1')));
+    return;
+  }
+  var OFICIAL = location.hostname.replace(/\.$/, '') === 'liner-sag.pages.dev';
   var SUPABASE_URL = OFICIAL ? 'https://kqbtvyvjusrzckovdtrs.supabase.co'
                              : 'https://rrcdjuosqzvflfklsclb.supabase.co';
   var SUPABASE_KEY = OFICIAL ? 'sb_publishable_IplLRPQxs2Ju1MOvqFbW4A_u4rZs2IH'
