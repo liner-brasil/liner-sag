@@ -4,8 +4,15 @@
 // Requer supabase.js (carregado antes) e o atributo data-app no <script>.
 (function () {
   'use strict';
-  var SUPABASE_URL = 'https://kqbtvyvjusrzckovdtrs.supabase.co';
-  var SUPABASE_KEY = 'sb_publishable_IplLRPQxs2Ju1MOvqFbW4A_u4rZs2IH'; // chave pública (pode ficar no código)
+  // Só o endereço oficial usa o banco oficial. Qualquer outro endereço
+  // (sistema de teste teste.liner-sag.pages.dev, prévias de mudanças, computador local)
+  // usa o banco de TESTE, com cópia dos dados: nada feito ali afeta os dados reais.
+  var OFICIAL = location.hostname === 'liner-sag.pages.dev';
+  var SUPABASE_URL = OFICIAL ? 'https://kqbtvyvjusrzckovdtrs.supabase.co'
+                             : 'https://rrcdjuosqzvflfklsclb.supabase.co';
+  var SUPABASE_KEY = OFICIAL ? 'sb_publishable_IplLRPQxs2Ju1MOvqFbW4A_u4rZs2IH'
+                             : 'sb_publishable_VJpi8jJLU4SYPd-batYZJA_Em380n9F'; // chaves públicas (podem ficar no código)
+  window.LINER_TESTE = !OFICIAL;
 
   var me = document.currentScript;
   var APP = (me && me.getAttribute('data-app')) || 'financeiro';
@@ -45,6 +52,15 @@
       '#lsag-senha{position:fixed;right:62px;bottom:10px;z-index:2147483646;font:12px system-ui,sans-serif;background:#fff;border:1px solid #c9d1db;border-radius:6px;padding:4px 8px;cursor:pointer;color:#3a4552;opacity:.75}' +
       '#lsag-sair{position:fixed;right:10px;bottom:10px;z-index:2147483646;font:12px system-ui,sans-serif;background:#fff;border:1px solid #c9d1db;border-radius:6px;padding:4px 8px;cursor:pointer;color:#3a4552;opacity:.75}';
     document.head.appendChild(s);
+    if (window.LINER_TESTE) {
+      var t = document.createElement('div');
+      t.id = 'lsag-teste';
+      t.textContent = 'SISTEMA DE TESTE · dados de cópia, nada aqui afeta o sistema oficial';
+      t.style.cssText = 'position:fixed;left:50%;top:0;transform:translateX(-50%);z-index:2147483647;' +
+        'background:#e8590c;color:#fff;font:600 12px system-ui,sans-serif;padding:3px 12px;' +
+        'border-radius:0 0 8px 8px;pointer-events:none;opacity:.92';
+      (document.body || document.documentElement).appendChild(t);
+    }
   }
 
   function telaLogin(msg) {
