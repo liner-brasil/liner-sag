@@ -49,8 +49,10 @@
       '#lsag-login button{margin-top:18px;width:100%;padding:10px;border:0;border-radius:7px;background:#1f5fae;color:#fff;font:inherit;font-weight:600;cursor:pointer}' +
       '#lsag-login button[disabled]{opacity:.6}#lsag-login .err{color:#b3261e;font-size:13px;margin-top:10px;min-height:1em}' +
       '#lsag-login a{color:#1f5fae;font-size:13px;display:inline-block;margin-top:12px;cursor:pointer}' +
-      '#lsag-senha{position:fixed;right:62px;bottom:10px;z-index:2147483646;font:12px system-ui,sans-serif;background:#fff;border:1px solid #c9d1db;border-radius:6px;padding:4px 8px;cursor:pointer;color:#3a4552;opacity:.75}' +
-      '#lsag-sair{position:fixed;right:10px;bottom:10px;z-index:2147483646;font:12px system-ui,sans-serif;background:#fff;border:1px solid #c9d1db;border-radius:6px;padding:4px 8px;cursor:pointer;color:#3a4552;opacity:.75}';
+      '#lsag-barra{position:fixed;right:10px;bottom:10px;z-index:2147483646;display:flex;gap:6px}' +
+      '#lsag-barra button{font:12px system-ui,sans-serif;background:#fff;border:1px solid #c9d1db;border-radius:6px;padding:4px 8px;cursor:pointer;color:#3a4552;opacity:.75}' +
+      '#lsag-barra button:hover{opacity:1}' +
+      '#lsag-barra #lsag-tela{background:#1f5fae;border-color:#1f5fae;color:#fff;font-weight:600;opacity:.9}';
     document.head.appendChild(s);
     if (window.LINER_TESTE) {
       var t = document.createElement('div');
@@ -120,14 +122,38 @@
   // (os <script> das telas vêm marcados como type="text/liner-adiado").
   var cacheBase = {};
   async function entrou() {
-    var b = document.createElement('button');
-    b.id = 'lsag-sair'; b.textContent = 'Sair';
-    b.onclick = async function () { await sb.auth.signOut(); location.reload(); };
-    document.body.appendChild(b);
+    var barra = document.createElement('div');
+    barra.id = 'lsag-barra';
+    // Tela cheia: um clique ocupa o monitor inteiro; outro clique (ou Esc) volta.
+    var el = document.documentElement;
+    var pedir = el.requestFullscreen || el.webkitRequestFullscreen;
+    var sairTela = document.exitFullscreen || document.webkitExitFullscreen;
+    if (pedir && sairTela) {
+      var tc = document.createElement('button');
+      tc.id = 'lsag-tela';
+      var cheia = function () { return !!(document.fullscreenElement || document.webkitFullscreenElement); };
+      var rotulo = function () {
+        tc.textContent = cheia() ? 'Sair da tela cheia' : 'Tela cheia';
+        tc.title = cheia() ? 'Voltar ao tamanho normal (ou aperte Esc)' : 'Ocupar o monitor inteiro';
+      };
+      tc.onclick = function () {
+        var r = cheia() ? sairTela.call(document) : pedir.call(el);
+        if (r && r.catch) r.catch(function () {});
+      };
+      document.addEventListener('fullscreenchange', rotulo);
+      document.addEventListener('webkitfullscreenchange', rotulo);
+      rotulo();
+      barra.appendChild(tc);
+    }
     var ts = document.createElement('button');
     ts.id = 'lsag-senha'; ts.textContent = 'Trocar senha';
     ts.onclick = function () { telaNovaSenha(true); };
-    document.body.appendChild(ts);
+    barra.appendChild(ts);
+    var b = document.createElement('button');
+    b.id = 'lsag-sair'; b.textContent = 'Sair';
+    b.onclick = async function () { await sb.auth.signOut(); location.reload(); };
+    barra.appendChild(b);
+    document.body.appendChild(barra);
     var aviso = document.createElement('div');
     aviso.id = 'lsag-login'; aviso.innerHTML = '<p>Carregando dados…</p>';
     document.body.appendChild(aviso);
