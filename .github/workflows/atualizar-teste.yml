@@ -1,0 +1,18 @@
+# Mantém o sistema de teste (teste.liner-sag.pages.dev) igual ao oficial:
+# a cada mudança aprovada no main, o branch "teste" recebe a mesma versão.
+# Só muda o código das telas; os dados do banco de teste não são tocados.
+name: Atualizar sistema de teste
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: git push --force origin HEAD:refs/heads/teste
